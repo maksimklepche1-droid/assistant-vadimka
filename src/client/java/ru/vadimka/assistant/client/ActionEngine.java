@@ -4,6 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -897,5 +898,3 @@ public final class ActionEngine {
         else if (st.is(Blocks.DIRT) || st.is(Blocks.GRASS_BLOCK) || st.is(Blocks.SAND) || st.is(Blocks.GRAVEL) || st.is(Blocks.CLAY) || st.is(Blocks.SNOW_BLOCK)) slot = VadimkaConfig.findBestShovelSlot(player);
         else slot = VadimkaConfig.findBestPickaxeSlot(player);
         if (slot >= 0) VadimkaConfig.selectHotbarSlot(player, slot);
-    }
-}
