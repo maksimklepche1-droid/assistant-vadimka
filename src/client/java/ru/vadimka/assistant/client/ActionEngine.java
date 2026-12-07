@@ -766,13 +766,13 @@ public final class ActionEngine {
         if (text.contains("всех") || text.equals("все") || text.startsWith("все ") || text.contains(" все ") || text.contains("бесконеч")) {
             return -1;
         }
-        Matcher m = Pattern.compile("\b(\d{1,3})\b").matcher(text);
+        Matcher m = Pattern.compile("\\b(\\d{1,3})\\b").matcher(text);
         if (m.find()) {
             try {
                 return Mth.clamp(Integer.parseInt(m.group(1)), 1, 500);
             } catch (NumberFormatException ignored) {}
         }
-        String[] words = text.split("\s+");
+        String[] words = text.split("\\s+");
         for (String w : words) {
             if (w.equals("один") || w.equals("одного") || w.equals("одну") || w.equals("раз")) return 1;
             if (w.equals("два") || w.equals("две") || w.equals("двух") || w.equals("пару")) return 2;
@@ -790,9 +790,9 @@ public final class ActionEngine {
 
     private static String stripCountWords(String text) {
         if (text == null) return "";
-        String noNums = text.replaceAll("\b\d{1,3}\b", " ");
+        String noNums = text.replaceAll("\\b\\d{1,3}\\b", " ");
         StringBuilder sb = new StringBuilder();
-        for (String w : noNums.split("\s+")) {
+        for (String w : noNums.split("\\s+")) {
             if (w.isEmpty()) continue;
             if (w.equals("всех") || w.equals("все") || w.equals("бесконечно")
                 || w.equals("один") || w.equals("одного") || w.equals("одну") || w.equals("раз")
