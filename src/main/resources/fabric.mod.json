@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "assistant-vadimka",
+  "version": "${version}",
+  "name": "Assistant Vadimka",
+  "description": "AI Companion & Helper Mod",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "ru.vadimka.assistant.client.AssistantVadimkaClient"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "assistant-vadimka.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
